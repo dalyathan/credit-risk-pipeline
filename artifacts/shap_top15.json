@@ -1,0 +1,17 @@
+{
+ "ext_source_2": 0.3091914507454807,
+ "ext_source_3": 0.261776158212735,
+ "ext_source_1": 0.14955597250612862,
+ "prev_avg_term": 0.11232116192160299,
+ "employed_years": 0.10720130433331787,
+ "credit_to_goods": 0.10465822899588866,
+ "inst_late_rate_12m": 0.10331480162984753,
+ "organization_type": 0.09869261424220256,
+ "amt_annuity": 0.0927842860901238,
+ "implied_term": 0.09059093712622261,
+ "pos_n_months": 0.08862927168754133,
+ "prev_avg_credit_to_applied": 0.0842462212876497,
+ "prev_avg_annuity": 0.08281242258221547,
+ "bur_debt_to_credit": 0.07236151090475242,
+ "occupation_type": 0.07109158628911892
+}
