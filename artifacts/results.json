@@ -449,5 +449,80 @@
     "cum_capture": 1.0
    }
   ]
+ },
+ "regression_inference": {
+  "ols": {
+   "n": 98963,
+   "r_squared": 0.057861123966688854,
+   "adj_r_squared": 0.05779447779284996,
+   "breusch_pagan": {
+    "lm": 63185.72019645524,
+    "p_value": 0.0
+   },
+   "partial_f_ext_sources": {
+    "F": 309.863409094211,
+    "p_value": 0.0
+   },
+   "ols_income_ci_bootstrap": [
+    0.006338897697425536,
+    0.9268900786047861
+   ],
+   "ridge_alpha": 1000.0,
+   "lasso_alpha": 0.06768750009458535,
+   "vif": [
+    {
+     "feature": "const",
+     "VIF": 1.0
+    },
+    {
+     "feature": "amt_income_total",
+     "VIF": 1.0046555704278035
+    },
+    {
+     "feature": "days_birth",
+     "VIF": 1.569090893459238
+    },
+    {
+     "feature": "days_employed",
+     "VIF": 1.1601636143127483
+    },
+    {
+     "feature": "ext_source_1",
+     "VIF": 1.5095731739922924
+    },
+    {
+     "feature": "ext_source_2",
+     "VIF": 1.1574178996815316
+    },
+    {
+     "feature": "ext_source_3",
+     "VIF": 1.0517854548012533
+    },
+    {
+     "feature": "region_rating_client",
+     "VIF": 1.1144256670755515
+    }
+   ]
+  },
+  "logistic": {
+   "lr_test_ext_sources": {
+    "chi2": 2411.7067317433684,
+    "df": 3,
+    "p_value": 0.0
+   },
+   "wald_ext_source_2": {
+    "coef": -0.35362856851987307,
+    "se": 0.01676465601275048,
+    "chi2": 444.94403872790116,
+    "p_value": 0.0
+   },
+   "mcfadden_r2": 0.11186982504091036,
+   "aic": 23758.65032196851,
+   "bic": 23846.848104812612,
+   "logit_ext_source_2_ci": [
+    -0.38217417612191745,
+    -0.3195020556161963
+   ]
+  }
  }
 }

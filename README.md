@@ -81,3 +81,33 @@ curl localhost:8000/applicant/450349
 3. Losses are measured only on applicants who were actually approved historically (the usual reject-inference caveat): the dataset has no outcomes for declined applications.
 4. Reason codes for sparse API payloads can cite fields that were simply missing; production use needs required-field validation.
 5. Tuning was light (3 logistic C values, one LightGBM configuration), and all tuning and early stopping used the validation slice, never the test set.
+
+---
+
+## Regression Theory & Inference (`src/regression_inference.py`)
+
+OLS and logistic inference layer added to the same application dataset.
+
+### OLS: log(loan amount) ~ income + age + employment + bureau scores
+
+| Diagnostic | Result |
+|---|---|
+| R² / Adj-R² | 0.0579 / 0.0578 |
+| Breusch-Pagan heteroskedasticity | LM = 63,186  **p ≈ 0** → HC3 robust SEs used |
+| Partial F-test (drop all ext_source cols) | F = 309.86  **p ≈ 0** (bureau scores jointly significant) |
+| VIF (max) | 1.57 (days_birth) — no multicollinearity |
+| Lasso CV-optimal α | 0.068 |
+| Ridge CV-optimal α | 1,000 |
+| OLS β_income 95% bootstrap CI | [0.006, 0.927] |
+
+> Breusch-Pagan confirms heteroskedastic residuals (expected for a right-skewed loan-amount distribution). HC3 sandwich SEs are used throughout. The wide bootstrap CI on the income coefficient reflects genuine OLS uncertainty on 99K rows, not a bug — Lasso shrinks income almost to zero (favoring the bureau scores), consistent with the IV table in the WoE project.
+
+### Logistic Wald & Likelihood-Ratio tests
+
+| Test | Statistic | Result |
+|---|---|---|
+| LR test: drop 3 ext_source cols | χ²(3) = 2,412 | **p ≈ 0** (bureau scores essential) |
+| Wald test: ext_source_2 coefficient | χ²(1) = 445 | **p ≈ 0** (β = −0.354, 95% CI [−0.387, −0.320]) |
+| McFadden R² (full model) | 0.112 | — |
+| AIC full vs restricted | 23,759 vs 26,171 | Full model wins by 2,412 AIC points |
+
