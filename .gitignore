@@ -1,0 +1,6 @@
+data/
+pgdata/
+.venv/
+*.log
+__pycache__/
+artifacts/test_scores.parquet
